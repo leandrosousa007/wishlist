@@ -212,8 +212,9 @@
             .pix-panel { margin-bottom: 24px; }
         .pix-toggle { list-style: none; cursor: pointer; border: 1px solid var(--neon-accent); color: var(--neon-accent); padding: 18px; text-align: center; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; }
         .pix-toggle::-webkit-details-marker { display: none; }
-        .pix-content { display: grid; gap: 14px; padding: 20px; border: 1px solid #1a1a1a; border-top: 0; color: #ccc; }
-        .pix-qr { width: min(100%, 320px); justify-self: center; background: white; padding: 12px; }
+        .pix-content { display: grid; gap: 14px; padding: 20px 0; color: #ccc; }
+        .pix-qr-frame { width: min(100%, 400px); aspect-ratio: 1; position: relative; overflow: hidden; justify-self: center; }
+        .pix-qr { position: absolute; top: 0; left: 0; display: block; width: 138%; max-width: none; height: auto; transform: translate(-13.8%, -21%); }
         .pix-content label { font-size: .85rem; font-weight: 600; }
         .pix-content textarea { width: 100%; padding: 12px; background: #111; color: white; border: 1px solid #555; font: .8rem/1.5 monospace; overflow-wrap: anywhere; resize: vertical; }
         .pix-copy { cursor: pointer; padding: 14px; background: transparent; border: 1px solid var(--neon-accent); color: var(--neon-accent); font: inherit; font-weight: 900; text-transform: uppercase; }
@@ -249,7 +250,9 @@
             <summary class="pix-toggle">Fazer Pix</summary>
             <div class="pix-content">
                 <p>Contribua com qualquer valor.</p>
-                <img class="pix-qr" src="pix-qr.jpeg" alt="QR Code para fazer um Pix de qualquer valor" loading="lazy" decoding="async">
+                <div class="pix-qr-frame">
+                    <img class="pix-qr" src="pix-qr.jpeg" alt="QR Code para fazer um Pix de qualquer valor" loading="lazy" decoding="async">
+                </div>
                 <label for="pix-code">Código Pix copia e cola</label>
                 <textarea id="pix-code" rows="5" readonly>00020126690014br.gov.bcb.pix0136cf470f66-68f8-43cc-ba60-03268b06c2c80207Leandro5204000053039865802BR5925Leandro Evaristo de Sousa6002NA62070503***63044048</textarea>
                 <button class="pix-copy" id="pix-copy" type="button">Copiar código Pix</button>
