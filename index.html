@@ -209,7 +209,16 @@
             60% {transform: translateY(-5px);}
         }
 
-            .sort { display:grid; gap:8px; margin-bottom:24px; font-weight:600; }
+            .pix-panel { margin-bottom: 24px; }
+        .pix-toggle { list-style: none; cursor: pointer; border: 1px solid var(--neon-accent); color: var(--neon-accent); padding: 18px; text-align: center; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; }
+        .pix-toggle::-webkit-details-marker { display: none; }
+        .pix-content { display: grid; gap: 14px; padding: 20px; border: 1px solid #1a1a1a; border-top: 0; color: #ccc; }
+        .pix-qr { width: min(100%, 320px); justify-self: center; background: white; padding: 12px; }
+        .pix-content label { font-size: .85rem; font-weight: 600; }
+        .pix-content textarea { width: 100%; padding: 12px; background: #111; color: white; border: 1px solid #555; font: .8rem/1.5 monospace; overflow-wrap: anywhere; resize: vertical; }
+        .pix-copy { cursor: pointer; padding: 14px; background: transparent; border: 1px solid var(--neon-accent); color: var(--neon-accent); font: inherit; font-weight: 900; text-transform: uppercase; }
+        .pix-status { min-height: 1.3em; font-size: .85rem; }
+        .sort { display:grid; gap:8px; margin-bottom:24px; font-weight:600; }
         select { color-scheme:dark; background:var(--card-bg); color:white; border:1px solid #555; padding:12px; font:inherit; min-height:48px; }
         .specs { flex-wrap:wrap; gap:8px; }
         .img-wrapper { background:white; }
@@ -236,6 +245,17 @@
     </header>
 
     <main class="container">
+        <details class="pix-panel">
+            <summary class="pix-toggle">Fazer Pix</summary>
+            <div class="pix-content">
+                <p>Contribua com qualquer valor.</p>
+                <img class="pix-qr" src="pix-qr.svg" alt="QR Code para fazer um Pix de qualquer valor" loading="lazy" decoding="async">
+                <label for="pix-code">Código Pix copia e cola</label>
+                <textarea id="pix-code" rows="5" readonly>00020126690014br.gov.bcb.pix0136cf470f66-68f8-43cc-ba60-03268b06c2c80207Leandro5204000053039865802BR5925Leandro Evaristo de Sousa6002NA62070503***63044048</textarea>
+                <button class="pix-copy" id="pix-copy" type="button">Copiar código Pix</button>
+                <p class="pix-status" id="pix-copy-status" role="status" aria-live="polite"></p>
+            </div>
+        </details>
         <label class="sort">Ordenar presentes
             <select id="order">
                 <option value="priority">Mais quero primeiro</option>
@@ -288,6 +308,16 @@
     </main>
     <footer>Preços de referência · © 2026 Leandro Sousa</footer>
     <script>
+
+        document.querySelector('#pix-copy').addEventListener('click', async () => {
+            const status = document.querySelector('#pix-copy-status');
+            try {
+                await navigator.clipboard.writeText(document.querySelector('#pix-code').value);
+                status.textContent = 'Código Pix copiado.';
+            } catch (error) {
+                status.textContent = 'Não foi possível copiar automaticamente. Selecione e copie o código acima.';
+            }
+        });
         const list = document.querySelector('#gifts');
         const priority = Array.from(list.children);
         document.querySelector('#order').addEventListener('change', event => {
